@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="K-Nearest Neighbours (KNN) study notes, formulas, examples and an interactive distance calculator.">
+<title>KNN | 55027 ML Notebook</title>
+<style>
+:root{--navy:#142b4a;--blue:#1769aa;--ink:#263348;--muted:#64748b;--bg:#f4f7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:var(--navy);color:#fff;padding:26px max(6%,calc((100% - 950px)/2))}
+header h1{font-size:clamp(24px,4vw,32px)}
+header p{color:#cbd5e1}
+.container{max-width:950px;margin:30px auto;padding:0 20px}
+section{background:#fff;padding:25px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+h2{color:var(--blue);margin-bottom:12px;font-size:21px}
+p{margin:8px 0}
+.formula{background:#eaf3ff;padding:15px;border-left:4px solid var(--blue);margin:15px 0;font-weight:bold;overflow-wrap:anywhere}
+li{margin:7px 0 7px 22px}
+.example{background:#f0fdf4;padding:16px;border-radius:8px}
+label{display:block;font-weight:600;margin-top:10px}
+input{display:block;padding:11px;width:100%;margin:5px 0;border:1px solid #ccd5df;border-radius:6px;font:inherit}
+button{background:var(--blue);color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;margin-top:12px;font:inherit;font-weight:600}
+button:hover{background:#104d82}
+button:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#result{margin-top:12px;font-weight:bold;color:var(--blue);overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:600px){.container{padding:0 13px;margin:18px auto}section{padding:19px}header{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>55027 ML Notebook</h1>
+  <p>Machine Learning Study Notes · SY BSc Data Science</p>
+</header>
+<main class="container">
+<section>
+<h2>1. Introduction to KNN</h2>
+<p>K-Nearest Neighbours (KNN) is a supervised machine learning algorithm used for classification and regression. It predicts the output of a new data point by examining the K closest data points in the training dataset.</p>
+</section>
+<section>
+<h2>2. Working of KNN</h2>
+<ol>
+<li>Select the value of K (the number of neighbours).</li>
+<li>Calculate the distance between the new point and each training point.</li>
+<li>Find the K nearest neighbours.</li>
+<li>For classification, count the class labels among those neighbours.</li>
+<li>Predict the majority class. For regression, average their values.</li>
+</ol>
+</section>
+<section>
+<h2>3. Euclidean Distance Formula</h2>
+<div class="formula">d = √[(x₂ − x₁)² + (y₂ − y₁)²]</div>
+<p>Euclidean distance measures the straight-line distance between two points. For data with more than two features, the formula extends across all feature dimensions.</p>
+</section>
+<section>
+<h2>4. Advantages</h2>
+<ul>
+<li>Easy to understand and implement.</li>
+<li>Little to no model-training phase.</li>
+<li>Can be used for classification and regression.</li>
+<li>Can work with multiple classes.</li>
+</ul>
+</section>
+<section>
+<h2>5. Disadvantages</h2>
+<ul>
+<li>Prediction can be slow on large datasets.</li>
+<li>Requires storing the training data.</li>
+<li>Sensitive to irrelevant features and feature scales.</li>
+<li>Performance depends on the choice of K and distance metric.</li>
+</ul>
+</section>
+<section>
+<h2>6. Solved Numerical Example</h2>
+<div class="example">
+<p><strong>Question:</strong> Find the Euclidean distance between P(2, 3) and Q(5, 7).</p>
+<p>d = √[(5 − 2)² + (7 − 3)²]</p>
+<p>d = √[3² + 4²]</p>
+<p>d = √[9 + 16]</p>
+<p><strong>d = √25 = 5 units</strong></p>
+</div>
+</section>
+<section>
+<h2>7. Interactive Distance Calculator</h2>
+<p>Enter the coordinates of two points to calculate their Euclidean distance.</p>
+<label for="x1">Point P — X₁</label><input type="number" id="x1" step="any" placeholder="Enter X1">
+<label for="y1">Point P — Y₁</label><input type="number" id="y1" step="any" placeholder="Enter Y1">
+<label for="x2">Point Q — X₂</label><input type="number" id="x2" step="any" placeholder="Enter X2">
+<label for="y2">Point Q — Y₂</label><input type="number" id="y2" step="any" placeholder="Enter Y2">
+<button type="button" onclick="calculate()">Calculate distance</button>
+<div id="result" role="status" aria-live="polite"></div>
+</section>
+<section>
+<h2>8. Conclusion</h2>
+<p>KNN is a simple and useful supervised learning algorithm. It is applied in pattern recognition, recommendation systems and classification tasks. Feature scaling and choosing a suitable K are important for good results.</p>
+</section>
+</main>
+<footer>© 2026 | 55027 ML Notebook | SY BSc Data Science</footer>
+<script>
+function calculate(){
+  const ids=["x1","y1","x2","y2"];
+  const values=ids.map(id=>document.getElementById(id).value.trim());
+  const result=document.getElementById("result");
+  if(values.some(value=>value==="")){
+    result.textContent="Please enter all four coordinates.";
+    return;
+  }
+  const [x1,y1,x2,y2]=values.map(Number);
+  if(![x1,y1,x2,y2].every(Number.isFinite)){
+    result.textContent="Please enter valid numbers.";
+    return;
+  }
+  const distance=Math.hypot(x2-x1,y2-y1);
+  result.textContent="Euclidean distance = "+distance.toFixed(2)+" units";
+}
+</script>
+</body>
+</html>
